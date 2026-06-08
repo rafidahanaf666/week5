@@ -1,5 +1,10 @@
 # Week 5 — Midnight Mail Train
 
+**Student:** MD AHANAF AKIF RAFID  
+**GitHub:** [rafidahanaf666](https://github.com/rafidahanaf666)
+
+---
+
 ## Summary
 
 This assignment implements four tools for a late-night rail delivery company. It includes a doubly linked list (DLL) to manage train cars, a ticket code validator using string operations, and two recursive functions — one for counting labelled packages and one for cleaning up radio messages. The focus is on data structure manipulation, recursion, and writing clear, tested Python code.
@@ -74,10 +79,10 @@ Both `count_priority_labels` and `clean_radio_message` have iterative versions i
 
 | | Recursive | Iterative |
 |-|-----------|-----------|
-| **Readability** | Mirrors the problem definition closely — base case + one step. Feels natural for list/string problems. | Slightly more code but familiar to most readers; easy to trace with print statements. |
-| **Call stack space** | O(n) stack frames — each call waits for the next. Long inputs can hit Python's recursion limit (~1000 by default). | O(1) stack space — only one frame, no risk of `RecursionError`. |
+| **Readability** | Mirrors the problem definition closely — base case + one step. Feels natural for list/string problems. | Slightly more code but familiar to most readers. |
+| **Call stack space** | O(n) stack frames — each call waits for the next. Long inputs can hit Python's recursion limit (~1000). | O(1) stack space — only one frame, no risk of `RecursionError`. |
 | **Performance** | Slightly slower due to function call overhead and repeated slicing (`labels[1:]` copies the list each time). | Faster in practice; no copy overhead. |
-| **Which feels clearer** | Recursive — especially for `clean_radio_message`, where "skip or keep one character, then handle the rest" is exactly what the code says. | Iterative — for production code where inputs can be large or where hitting the recursion limit is a real concern. |
+| **Which feels clearer** | Recursive — especially for `clean_radio_message`, where "skip or keep one character, then handle the rest" is exactly what the code says. | Iterative — for production code where inputs can be large. |
 
 For this assignment the inputs are small, so both are fine. For real systems, the iterative version is safer.
 
@@ -86,5 +91,5 @@ For this assignment the inputs are small, so both are fine. For real systems, th
 ## Assistance & Sources
 
 - **AI used?** Yes
-- **What it helped with:** Understanding how to structure the DLL with both `head` and `tail` pointers, thinking through recursion base cases, and reviewing test coverage.
+- **What it helped with:** Structuring the DLL with both `head` and `tail` pointers, thinking through recursion base cases, and reviewing test coverage.
 - **Other sources:** [Python official documentation](https://docs.python.org/3/) — `str` methods (`startswith`, `isdigit`), list slicing, type hints.

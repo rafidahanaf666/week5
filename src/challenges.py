@@ -20,7 +20,6 @@ class MidnightMailDLL:
     def append_car(self, car_id: str) -> None:
         """Add a train car to the end of the list."""
         new_node = TrainCarNode(car_id)
-
         if self.head is None:
             self.head = self.tail = new_node
         else:
@@ -32,26 +31,21 @@ class MidnightMailDLL:
         """Remove the last train car and return its ID. Returns None if empty."""
         if self.tail is None:
             return None
-
         removed_id = self.tail.car_id
-
-        if self.head == self.tail:  # only one node
+        if self.head == self.tail:
             self.head = self.tail = None
         else:
             self.tail = self.tail.prev
             self.tail.next = None           # type: ignore[union-attr]
-
         return removed_id
 
     def to_reverse_list(self) -> list[str]:
         """Return all car IDs from tail to head (reverse order)."""
         result: list[str] = []
         current = self.tail
-
         while current:
             result.append(current.car_id)
             current = current.prev
-
         return result
 
 
@@ -64,7 +58,7 @@ def is_valid_ticket_code(code: str) -> bool:
 
 
 def count_priority_labels(labels: list[str], target: str) -> int:
-    """Recursively count how many times target appears in labels. No loops allowed."""
+    """Recursively count how many times target appears in labels. No loops."""
     if not labels:
         return 0
     match = 1 if labels[0] == target else 0
@@ -72,7 +66,7 @@ def count_priority_labels(labels: list[str], target: str) -> int:
 
 
 def clean_radio_message(message: str) -> str:
-    """Recursively return message with all spaces removed. No loops allowed."""
+    """Recursively return message with all spaces removed. No loops."""
     if message == "":
         return ""
     if message[0] == " ":

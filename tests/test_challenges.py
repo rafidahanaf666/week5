@@ -1,3 +1,4 @@
+from __future__ import annotations
 from src.challenges import (
     MidnightMailDLL,
     clean_radio_message,
